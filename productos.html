@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catálogo de cupcakes y postres Sweet Moments.">
+  <title>Productos | Sweet Moments</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark">✿</span><span>Sweet <strong>Moments</strong><small>PASTELERÍA ARTESANAL</small></span></a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="index.html">Inicio</a>
+      <a class="active" href="productos.html">Productos</a>
+      <a href="servicios.html">Servicios</a>
+      <a href="contacto.html">Contacto</a>
+      <button class="cart-button" type="button" data-open-auth id="auth-nav-btn">Acceso</button>
+      <button class="cart-button" type="button" data-open-cart>Bolsa <span class="cart-count" data-cart-count>0</span></button>
+    </nav>
+  </header>
+
+  <main class="section-shell page-main">
+    <header class="page-heading">
+      <p class="eyebrow">NUESTRO CATÁLOGO</p>
+      <h1>Algo rico te está <em>esperando.</em></h1>
+      <p>Sabores preparados con cariño. Selecciona un producto para agregarlo a tu bolsa.</p>
+    </header>
+
+    <section class="catalog-toolbar" aria-label="Filtros del catálogo">
+      <input type="search" id="catalog-search" placeholder="Buscar sabor o ingrediente..." aria-label="Buscar en catálogo">
+      <select id="catalog-category" aria-label="Filtrar por categoría">
+        <option value="ALL">Todas las categorías (12)</option>
+        <option value="CUPCAKE CLÁSICO">Cupcakes artesanales (4)</option>
+        <option value="REBANADA">Pasteles y rebanadas (4)</option>
+        <option value="GALLETAS">Galletas horneadas (4)</option>
+        <option value="BORRADOR" id="draft-filter-option" hidden>Borradores (CMS)</option>
+      </select>
+    </section>
+
+    <section class="customizer cms-panel" id="cms-panel" hidden aria-label="Gestión de contenidos del catálogo">
+      <header>
+        <p class="eyebrow">PANEL DE GESTIÓN (CMS)</p>
+        <h2>Administrar <em>productos.</em></h2>
+        <p>Crea, edita, guarda borradores o publica productos. Formatos: JPG, PNG o WebP (máx. 2 MB).</p>
+      </header>
+      <form id="cms-form" class="custom-form" novalidate>
+        <input type="hidden" id="cms-id">
+        <fieldset>
+          <legend>Datos principales</legend>
+          <label for="cms-name">Nombre del postre *</label>
+          <input id="cms-name" type="text" required minlength="3" placeholder="Ej. Cupcake Red Velvet">
+          <label for="cms-type">Categoría *</label>
+          <select id="cms-type">
+            <option value="CUPCAKE CLÁSICO">CUPCAKE CLÁSICO</option>
+            <option value="REBANADA">REBANADA</option>
+            <option value="GALLETAS">GALLETAS</option>
+          </select>
+        </fieldset>
+        <fieldset>
+          <legend>Precio y distintivo</legend>
+          <label for="cms-price">Precio (MXN) *</label>
+          <input id="cms-price" type="number" min="1" step="0.50" required placeholder="40.00">
+          <label for="cms-badge">Etiqueta destacada</label>
+          <input id="cms-badge" type="text" maxlength="14" placeholder="NUEVO">
+        </fieldset>
+        <fieldset>
+          <legend>Descripción *</legend>
+          <textarea id="cms-desc" rows="3" required minlength="8" placeholder="Describe los ingredientes principales..."></textarea>
+        </fieldset>
+        <fieldset>
+          <legend>Imagen del producto (JPG/PNG/WebP · Máx. 2 MB)</legend>
+          <input id="cms-image" type="file" accept="image/jpeg,image/png,image/webp">
+          <small class="field-hint" id="cms-image-hint">Si no subes archivo, se asignará ilustración artesanal.</small>
+        </fieldset>
+        <section class="custom-summary">
+          <p id="cms-feedback" role="status">Listo para gestionar catálogo.</p>
+          <div class="cms-actions">
+            <button class="button button-light" type="button" id="cms-save-draft">Guardar borrador</button>
+            <button class="button button-gold" type="submit">Publicar producto</button>
+          </div>
+        </section>
+      </form>
+    </section>
+
+    <section class="catalog-grid" id="catalog-grid" aria-label="Catálogo de productos"></section>
+
+    <section class="customizer" id="personaliza">
+      <header><p class="eyebrow">TU CREACIÓN</p><h2>Personaliza tu <em>cupcake.</em></h2><p>Combina tus ingredientes favoritos. Precio base: $45.00 MXN.</p></header>
+      <form id="custom-form" class="custom-form">
+        <fieldset><legend>1. Elige tu pan</legend><label><input type="radio" name="bread" value="Vainilla" checked> Vainilla</label><label><input type="radio" name="bread" value="Chocolate"> Chocolate</label><label><input type="radio" name="bread" value="Red velvet"> Red velvet</label></fieldset>
+        <fieldset><legend>2. Elige tu relleno <span class="field-hint">(+ $5.00)</span></legend><select name="filling"><option value="Sin relleno" data-extra="0">Sin relleno</option><option value="Fresa" data-extra="5">Fresa</option><option value="Cajeta" data-extra="5">Cajeta</option><option value="Chocolate" data-extra="5">Chocolate</option></select></fieldset>
+        <fieldset><legend>3. Elige tu cobertura</legend><select name="topping"><option>Betún de vainilla</option><option>Ganache de chocolate</option><option>Crema de fresa</option></select></fieldset>
+        <fieldset><legend>4. Decoración extra <span class="field-hint">(+ $7.00)</span></legend><label><input type="checkbox" name="sprinkles"> Chispitas de colores</label><label><input type="checkbox" name="pearls"> Perlas doradas</label></fieldset>
+        <section class="custom-summary"><p>Tu cupcake personalizado</p><strong id="custom-price">$45.00 MXN</strong><button class="button button-gold" type="submit">Agregar creación a la bolsa</button></section>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="index.html"><span class="brand-mark">✿</span><span>Sweet <strong>Moments</strong><small>PASTELERÍA ARTESANAL</small></span></a><p>Un momento dulce hace la diferencia. ♡</p><nav aria-label="Enlaces del pie de página"><a href="index.html">Inicio</a><a href="contacto.html">Contacto</a></nav><small>© 2026 Sweet Moments · v1.3.1 · Proyecto escolar.</small></footer>
+</body>
+</html>
